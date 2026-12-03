@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   },
   description:
     "Direct links to official label stores for underground metal vinyl, merch, CDs, and patches. No resellers. No bloat.",
+  verification: {
+    google: "K5oYPqz1me_UN-AGcO6n_eZqaXJx5t4rXL900vKHuxc",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
