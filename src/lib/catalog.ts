@@ -34,6 +34,19 @@ export function getRelatedItems(item: CatalogItem, limit = 4): CatalogItem[] {
   return [...sameBand, ...sameCountry].slice(0, limit);
 }
 
+export function normalizeUrl(url: string): string {
+  const cleaned = url.replace(/\s+/g, "").trim();
+  const protoMatch = cleaned.match(/^(https?:)\/+(.*)$/i);
+  if (protoMatch) {
+    return `${protoMatch[1]}//${protoMatch[2].replace(/\/+/g, "/")}`;
+  }
+
+  return cleaned.replace(/\/+/g, "/");
+}
+
 export function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\s+/g, "").trim();
+  const siteUrl = raw && raw.length > 0 ? raw : "https://example.com";
+
+  return normalizeUrl(siteUrl).replace(/\/+$/, "");
 }
