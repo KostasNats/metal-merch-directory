@@ -1,0 +1,124 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ItemJsonLd } from "@/components/JsonLd";
+import { ProductCard } from "@/components/ProductCard";
+import { StatusBadge } from "@/components/StatusBadge";
+import { getCatalog, getItemBySlug, getRelatedItems } from "@/lib/catalog";
+
+type ItemPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return getCatalog().map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ItemPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const item = getItemBySlug(slug);
+
+  if (!item) {
+    return { title: "Item not found" };
+  }
+
+  return {
+    title: `${item.band} - ${item.item_title} | Official Vinyl & Merch`,
+    description: `Where to buy ${item.band} - ${item.item_title} (${item.category}) directly from official label ${item.label_or_store}. Status: ${item.status}.`,
+  };
+}
+
+export default async function ItemPage({ params }: ItemPageProps) {
+  const { slug } = await params;
+  const item = getItemBySlug(slug);
+
+  if (!item) {
+    notFound();
+  }
+
+  const related = getRelatedItems(item);
+
+  return (
+    <article>
+      <ItemJsonLd item={item} />
+
+      <p className="mb-4 text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+        <Link href="/" className="hover:text-zinc-300">
+          Directory
+        </Link>
+        <span className="mx-2 text-zinc-700">/</span>
+        <span>{item.band}</span>
+      </p>
+
+      <div className="mb-8 flex flex-col gap-4 border border-zinc-800 bg-[#111111] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-3">
+          <StatusBadge status={item.status} />
+          <span className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+            {item.category}
+          </span>
+        </div>
+
+        <h1 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+          {item.band} — {item.item_title}
+        </h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">
+          Official {item.category.toLowerCase()} from {item.band} ({item.country}).
+          Sold by {item.label_or_store}. Genre: {item.genre}.
+        </p>
+
+        <a
+          href={item.buy_link}
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          className="inline-flex w-full items-center justify-center border border-red-700 bg-red-950/60 px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-zinc-50 transition-colors hover:border-red-500 hover:bg-red-900/70 sm:w-auto"
+        >
+          Check Official Store →
+        </a>
+      </div>
+
+      <section className="mb-12">
+        <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
+          Specifications
+        </h3>
+        <div className="overflow-x-auto border border-zinc-800">
+          <table className="w-full min-w-[32rem] border-collapse text-sm">
+            <tbody>
+              <SpecRow label="Band" value={item.band} />
+              <SpecRow label="Origin" value={item.country} />
+              <SpecRow label="Genre" value={item.genre} />
+              <SpecRow label="Format" value={item.category} />
+              <SpecRow label="Official Label/Distro" value={item.label_or_store} />
+              <SpecRow label="Availability Status" value={item.status} />
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
+            More from {item.band} or {item.country}
+          </h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {related.map((relatedItem) => (
+              <ProductCard key={relatedItem.slug} item={relatedItem} />
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}
+
+function SpecRow({ label, value }: { label: string; value: string }) {
+  return (
+    <tr className="border-b border-zinc-800 last:border-b-0">
+      <th className="w-48 bg-[#0f0f0f] px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+        {label}
+      </th>
+      <td className="px-4 py-3 text-zinc-200">{value}</td>
+    </tr>
+  );
+}
