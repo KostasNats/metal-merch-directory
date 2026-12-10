@@ -25,8 +25,11 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${item.band} - ${item.item_title} | Official Vinyl & Merch`,
+    title: `${item.band} - ${item.item_title} | Official Merch`,
     description: `Where to buy ${item.band} - ${item.item_title} (${item.category}) directly from official label ${item.label_or_store}. Status: ${item.status}.`,
+    alternates: {
+      canonical: `/item/${item.slug}`,
+    },
   };
 }
 
@@ -79,9 +82,9 @@ export default async function ItemPage({ params }: ItemPageProps) {
       </div>
 
       <section className="mb-12">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
+        <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
           Specifications
-        </h3>
+        </h2>
         <div className="overflow-x-auto border border-zinc-800">
           <table className="w-full min-w-[32rem] border-collapse text-sm">
             <tbody>
@@ -98,12 +101,16 @@ export default async function ItemPage({ params }: ItemPageProps) {
 
       {related.length > 0 && (
         <section>
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
-            More from {item.band} or {item.country}
-          </h3>
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
+            Related Official Releases
+          </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {related.map((relatedItem) => (
-              <ProductCard key={relatedItem.slug} item={relatedItem} />
+              <ProductCard
+                key={relatedItem.slug}
+                item={relatedItem}
+                headingLevel="h3"
+              />
             ))}
           </div>
         </section>

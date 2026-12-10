@@ -2,7 +2,15 @@ import Link from "next/link";
 import type { CatalogItem } from "@/lib/types";
 import { StatusBadge } from "./StatusBadge";
 
-export function ProductCard({ item }: { item: CatalogItem }) {
+export function ProductCard({
+  item,
+  headingLevel = "h2",
+}: {
+  item: CatalogItem;
+  headingLevel?: "h2" | "h3";
+}) {
+  const HeadingTag = headingLevel;
+
   return (
     <article className="flex h-full flex-col border border-zinc-800/90 bg-[#111111] p-5 transition-colors hover:border-zinc-600">
       <div className="mb-3 flex items-start justify-between gap-3">
@@ -12,14 +20,14 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         <StatusBadge status={item.status} />
       </div>
 
-      <h2 className="mb-4 text-lg font-semibold leading-snug text-zinc-100">
+      <HeadingTag className="mb-4 text-lg font-semibold leading-snug text-zinc-100">
         <Link
           href={`/item/${item.slug}`}
           className="hover:text-white hover:underline underline-offset-4"
         >
           {item.item_title}
         </Link>
-      </h2>
+      </HeadingTag>
 
       <dl className="mb-6 grid flex-1 grid-cols-2 gap-x-3 gap-y-2 text-sm text-zinc-400">
         <div>
