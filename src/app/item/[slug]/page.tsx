@@ -14,6 +14,30 @@ export function generateStaticParams() {
   return getCatalog().map((item) => ({ slug: item.slug }));
 }
 
+const TITLE_SUFFIX = " | Official Merch";
+const MAX_TITLE_LENGTH = 60;
+const TRUNCATE_LIMIT = 57;
+
+function buildItemPageTitle(band: string, itemTitle: string): string {
+  const baseTitle = `${band} - ${itemTitle}`;
+  const withSuffix = `${baseTitle}${TITLE_SUFFIX}`;
+
+  if (withSuffix.length <= MAX_TITLE_LENGTH) {
+    return withSuffix;
+  }
+
+  if (baseTitle.length <= MAX_TITLE_LENGTH) {
+    return baseTitle;
+  }
+
+  const slice = baseTitle.slice(0, TRUNCATE_LIMIT);
+  const lastSpace = slice.lastIndexOf(" ");
+  const truncated =
+    lastSpace > 0 ? slice.slice(0, lastSpace).trimEnd() : slice.trimEnd();
+
+  return `${truncated}...`;
+}
+
 export async function generateMetadata({
   params,
 }: ItemPageProps): Promise<Metadata> {
@@ -25,7 +49,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${item.band} - ${item.item_title} | Official Merch`,
+    title: buildItemPageTitle(item.band, item.item_title),
     description: `Where to buy ${item.band} - ${item.item_title} (${item.category}) directly from official label ${item.label_or_store}. Status: ${item.status}.`,
     alternates: {
       canonical: `/item/${item.slug}`,
