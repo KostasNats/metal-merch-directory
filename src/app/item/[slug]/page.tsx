@@ -16,7 +16,20 @@ export function generateStaticParams() {
 
 const TITLE_SUFFIX = " | Official Merch";
 const MAX_TITLE_LENGTH = 60;
-const TRUNCATE_LIMIT = 57;
+const MAX_DESCRIPTION_LENGTH = 155;
+
+function truncateAtWord(text: string, maxLength: number): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  const slice = text.slice(0, maxLength - 3);
+  const lastSpace = slice.lastIndexOf(" ");
+  const truncated =
+    lastSpace > 0 ? slice.slice(0, lastSpace).trimEnd() : slice.trimEnd();
+
+  return `${truncated}...`;
+}
 
 function buildItemPageTitle(band: string, itemTitle: string): string {
   const baseTitle = `${band} - ${itemTitle}`;
@@ -30,12 +43,28 @@ function buildItemPageTitle(band: string, itemTitle: string): string {
     return baseTitle;
   }
 
-  const slice = baseTitle.slice(0, TRUNCATE_LIMIT);
-  const lastSpace = slice.lastIndexOf(" ");
-  const truncated =
-    lastSpace > 0 ? slice.slice(0, lastSpace).trimEnd() : slice.trimEnd();
+  return truncateAtWord(baseTitle, MAX_TITLE_LENGTH);
+}
 
-  return `${truncated}...`;
+function buildItemDescription(item: {
+  band: string;
+  item_title: string;
+  category: string;
+  label_or_store: string;
+  status: string;
+}): string {
+  const baseDescription = `Where to buy ${item.band} - ${item.item_title} (${item.category}) directly from official label ${item.label_or_store}.`;
+  const withStatus = `${baseDescription} Status: ${item.status}.`;
+
+  if (withStatus.length <= MAX_DESCRIPTION_LENGTH) {
+    return withStatus;
+  }
+
+  if (baseDescription.length <= MAX_DESCRIPTION_LENGTH) {
+    return baseDescription;
+  }
+
+  return truncateAtWord(baseDescription, MAX_DESCRIPTION_LENGTH);
 }
 
 export async function generateMetadata({
@@ -50,7 +79,7 @@ export async function generateMetadata({
 
   return {
     title: buildItemPageTitle(item.band, item.item_title),
-    description: `Where to buy ${item.band} - ${item.item_title} (${item.category}) directly from official label ${item.label_or_store}. Status: ${item.status}.`,
+    description: buildItemDescription(item),
     alternates: {
       canonical: `/item/${item.slug}`,
     },
