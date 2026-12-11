@@ -5,6 +5,7 @@ import { ItemJsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getCatalog, getItemBySlug, getRelatedItems } from "@/lib/catalog";
+import { buildItemSeoContent } from "@/lib/item-content";
 
 type ItemPageProps = {
   params: Promise<{ slug: string }>;
@@ -94,7 +95,8 @@ export default async function ItemPage({ params }: ItemPageProps) {
     notFound();
   }
 
-  const related = getRelatedItems(item);
+  const related = getRelatedItems(item, 6);
+  const seoContent = buildItemSeoContent(item);
 
   return (
     <article>
@@ -135,9 +137,9 @@ export default async function ItemPage({ params }: ItemPageProps) {
       </div>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
           Specifications
-        </h2>
+        </p>
         <div className="overflow-x-auto border border-zinc-800">
           <table className="w-full min-w-[32rem] border-collapse text-sm">
             <tbody>
@@ -152,17 +154,51 @@ export default async function ItemPage({ params }: ItemPageProps) {
         </div>
       </section>
 
+      <section className="mb-12 space-y-6">
+        <div className="border border-zinc-800 bg-[#111111] p-6 sm:p-8">
+          <h2 className="mb-2 text-lg font-semibold tracking-tight text-zinc-100">
+            {seoContent.aboutHeading}
+          </h2>
+          <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-400/90">
+            {seoContent.overviewHeading}
+          </h3>
+          <div className="space-y-3 text-sm leading-relaxed text-zinc-300">
+            {seoContent.overviewParagraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="border border-zinc-800 bg-[#111111] p-6 sm:p-8">
+          <h2 className="mb-5 text-lg font-semibold tracking-tight text-zinc-100">
+            {seoContent.faqHeading}
+          </h2>
+          <div className="divide-y divide-zinc-800/80">
+            {seoContent.faqs.map((faq) => (
+              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+                <h3 className="mb-2 text-sm font-semibold text-zinc-100">
+                  {faq.question}
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {related.length > 0 && (
         <section>
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
-            Related Official Releases
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300">
+            Related Merch
+          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((relatedItem) => (
               <ProductCard
                 key={relatedItem.slug}
                 item={relatedItem}
-                headingLevel="h3"
+                headingLevel="p"
               />
             ))}
           </div>

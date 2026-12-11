@@ -7,7 +7,7 @@ export function ProductCard({
   headingLevel = "h2",
 }: {
   item: CatalogItem;
-  headingLevel?: "h2" | "h3";
+  headingLevel?: "h2" | "h3" | "p";
 }) {
   const HeadingTag = headingLevel;
 

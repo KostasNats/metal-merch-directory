@@ -18,20 +18,37 @@ export function getItemBySlug(slug: string): CatalogItem | undefined {
   return getCatalog().find((item) => item.slug === slug);
 }
 
-export function getRelatedItems(item: CatalogItem, limit = 4): CatalogItem[] {
-  const catalog = getCatalog();
-  const related = catalog.filter(
-    (candidate) =>
-      candidate.slug !== item.slug &&
-      (candidate.band === item.band || candidate.country === item.country),
-  );
+function scoreRelatedCandidate(item: CatalogItem, candidate: CatalogItem): number {
+  let score = 0;
 
-  const sameBand = related.filter((candidate) => candidate.band === item.band);
-  const sameCountry = related.filter(
-    (candidate) => candidate.band !== item.band && candidate.country === item.country,
-  );
+  if (candidate.band === item.band) score += 100;
+  if (candidate.genre === item.genre) {
+    score += 40;
+  } else {
+    const itemTokens = new Set(item.genre.toLowerCase().split(/\s+/));
+    const sharedSubgenre = candidate.genre
+      .toLowerCase()
+      .split(/\s+/)
+      .some((token) => token !== "metal" && itemTokens.has(token));
+    if (sharedSubgenre) score += 20;
+  }
+  if (candidate.category === item.category) score += 15;
+  if (candidate.country === item.country) score += 10;
 
-  return [...sameBand, ...sameCountry].slice(0, limit);
+  return score;
+}
+
+export function getRelatedItems(item: CatalogItem, limit = 6): CatalogItem[] {
+  return getCatalog()
+    .filter((candidate) => candidate.slug !== item.slug)
+    .map((candidate, index) => ({
+      candidate,
+      index,
+      score: scoreRelatedCandidate(item, candidate),
+    }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, limit)
+    .map((entry) => entry.candidate);
 }
 
 export function normalizeUrl(url: string): string {

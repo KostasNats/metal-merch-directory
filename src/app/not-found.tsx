@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-red-400/90">
         404
       </p>
-      <h2 className="mb-3 text-2xl font-semibold text-zinc-50">Item not in catalog</h2>
+      <h1 className="mb-3 text-2xl font-semibold text-zinc-50">Item not in catalog</h1>
       <p className="mb-6 text-sm text-zinc-400">That slug does not match an official listing.</p>
       <Link
         href="/"
