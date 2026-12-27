@@ -64,7 +64,7 @@ export function normalizeUrl(url: string): string {
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\s+/g, "").trim();
   const siteUrl =
-    raw && raw.length > 0 ? raw : "https://metal-merch-directory.vercel.app";
+    raw && raw.length > 0 ? raw : "https://www.metalmerchindex.com";
 
   return normalizeUrl(siteUrl).replace(/\/+$/, "");
 }

@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { Directory } from "@/components/Directory";
 import { getCatalog } from "@/lib/catalog";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const items = getCatalog();

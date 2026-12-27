@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { getSiteUrl } from "@/lib/catalog";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,16 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL("https://www.metalmerchindex.com"),
   title: {
     default: "Official Underground Metal Vinyl & Merch Directory",
     template: "%s",
   },
   description:
     "Direct links to official label stores for underground metal vinyl, merch, CDs, and patches. No resellers. No bloat.",
-  alternates: {
-    canonical: "/",
-  },
   verification: {
     google: "K5oYPqz1me_UN-AGcO6n_eZqaXJx5t4rXL900vKHuxc",
   },
