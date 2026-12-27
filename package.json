@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:pseo": "node scripts/validate-pseo.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

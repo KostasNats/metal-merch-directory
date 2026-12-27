@@ -1,0 +1,459 @@
+[
+  {
+    "slug": "kanonenfieber",
+    "name": "Kanonenfieber",
+    "genre": "Black Metal",
+    "subgenre": "WWI Blackened Death Metal",
+    "country": "Germany",
+    "tourCities": [
+      "Berlin",
+      "Munich",
+      "Vienna",
+      "Warsaw"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "Hoodie",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "azarath",
+    "name": "Azarath",
+    "genre": "Death Metal",
+    "subgenre": "Blackened Death Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Warsaw",
+      "Krakow",
+      "Prague"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Longsleeve",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "odraza",
+    "name": "Odraza",
+    "genre": "Black Metal",
+    "subgenre": "Experimental Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Krakow",
+      "Gdansk",
+      "Berlin"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Hoodie"
+    ]
+  },
+  {
+    "slug": "non-est-deus",
+    "name": "Non Est Deus",
+    "genre": "Black Metal",
+    "subgenre": "Melodic Black Metal",
+    "country": "Germany",
+    "tourCities": [
+      "Munich",
+      "Leipzig",
+      "Zurich"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "Hoodie",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "mgla",
+    "name": "Mgła",
+    "genre": "Black Metal",
+    "subgenre": "Melodic Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Krakow",
+      "London",
+      "Paris",
+      "Tilburg"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "Hoodie",
+      "T-Shirt"
+    ]
+  },
+  {
+    "slug": "behemoth",
+    "name": "Behemoth",
+    "genre": "Black Metal",
+    "subgenre": "Blackened Death Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Warsaw",
+      "Berlin",
+      "London",
+      "Paris",
+      "New York"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "T-Shirt",
+      "Hoodie",
+      "Longsleeve",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "decapitated",
+    "name": "Decapitated",
+    "genre": "Death Metal",
+    "subgenre": "Technical Death Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Krakow",
+      "Hamburg",
+      "London",
+      "Chicago"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Hoodie",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "patriarkh",
+    "name": "Patriarkh",
+    "genre": "Black Metal",
+    "subgenre": "Orthodox Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Warsaw",
+      "Vienna",
+      "Prague"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "Hoodie",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "batushka",
+    "name": "Batushka",
+    "genre": "Black Metal",
+    "subgenre": "Liturgical Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Gdansk",
+      "Helsinki",
+      "Stockholm"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "Longsleeve",
+      "Patch",
+      "T-Shirt"
+    ]
+  },
+  {
+    "slug": "plaga",
+    "name": "Plaga",
+    "genre": "Black Metal",
+    "subgenre": "Atmospheric Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Warsaw",
+      "Krakow"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "furia",
+    "name": "Furia",
+    "genre": "Black Metal",
+    "subgenre": "Avant-Garde Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Krakow",
+      "Berlin",
+      "Prague"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Longsleeve"
+    ]
+  },
+  {
+    "slug": "gruzja",
+    "name": "Gruzja",
+    "genre": "Black Metal",
+    "subgenre": "Experimental Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Warsaw",
+      "Gdansk"
+    ],
+    "merchCategories": [
+      "CD",
+      "Vinyl",
+      "T-Shirt",
+      "Hoodie"
+    ]
+  },
+  {
+    "slug": "cultes-des-ghoules",
+    "name": "Cultes des Ghoules",
+    "genre": "Black Metal",
+    "subgenre": "Occult Black Metal",
+    "country": "Poland",
+    "tourCities": [
+      "Krakow",
+      "Tilburg"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "nargaroth",
+    "name": "Nargaroth",
+    "genre": "Black Metal",
+    "subgenre": "Classic Black Metal",
+    "country": "Germany",
+    "tourCities": [
+      "Leipzig",
+      "Hamburg",
+      "Zurich"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "ruins-of-beverast",
+    "name": "Ruins of Beverast",
+    "genre": "Black Metal",
+    "subgenre": "Atmospheric Black Doom Metal",
+    "country": "Germany",
+    "tourCities": [
+      "Berlin",
+      "Tilburg",
+      "Oslo"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Longsleeve",
+      "Hoodie"
+    ]
+  },
+  {
+    "slug": "lunar-aurora",
+    "name": "Lunar Aurora",
+    "genre": "Black Metal",
+    "subgenre": "Atmospheric Black Metal",
+    "country": "Germany",
+    "tourCities": [],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt"
+    ]
+  },
+  {
+    "slug": "khthoniik-cerviiks",
+    "name": "Khthoniik Cerviiks",
+    "genre": "Death Metal",
+    "subgenre": "Blackened Death Metal",
+    "country": "Germany",
+    "tourCities": [
+      "Hamburg",
+      "Munich"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "mare",
+    "name": "Mare",
+    "genre": "Black Metal",
+    "subgenre": "Nidrosian Black Metal",
+    "country": "Norway",
+    "tourCities": [
+      "Oslo",
+      "Bergen",
+      "London"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "whoredom-rife",
+    "name": "Whoredom Rife",
+    "genre": "Black Metal",
+    "subgenre": "Nidrosian Black Metal",
+    "country": "Norway",
+    "tourCities": [
+      "Oslo",
+      "Stockholm",
+      "Reykjavik"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "T-Shirt",
+      "Hoodie",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "one-tail-one-head",
+    "name": "One Tail One Head",
+    "genre": "Black Metal",
+    "subgenre": "Raw Black Metal",
+    "country": "Norway",
+    "tourCities": [],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "darkthrone",
+    "name": "Darkthrone",
+    "genre": "Black Metal",
+    "subgenre": "Classic Black Metal",
+    "country": "Norway",
+    "tourCities": [],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "misthyrming",
+    "name": "Misþyrming",
+    "genre": "Black Metal",
+    "subgenre": "Icelandic Black Metal",
+    "country": "Iceland",
+    "tourCities": [
+      "Reykjavik",
+      "Oslo",
+      "Paris",
+      "London"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "Hoodie",
+      "Longsleeve",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "svartidaudi",
+    "name": "Svartidauði",
+    "genre": "Black Metal",
+    "subgenre": "Dissonant Black Metal",
+    "country": "Iceland",
+    "tourCities": [],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "T-Shirt",
+      "Patch"
+    ]
+  },
+  {
+    "slug": "sinmara",
+    "name": "Sinmara",
+    "genre": "Black Metal",
+    "subgenre": "Icelandic Black Metal",
+    "country": "Iceland",
+    "tourCities": [
+      "Reykjavik",
+      "Berlin",
+      "Tilburg"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "T-Shirt",
+      "Hoodie"
+    ]
+  },
+  {
+    "slug": "nadra",
+    "name": "Naðra",
+    "genre": "Black Metal",
+    "subgenre": "Raw Icelandic Black Metal",
+    "country": "Iceland",
+    "tourCities": [
+      "Reykjavik",
+      "Bergen"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "CD",
+      "Patch",
+      "T-Shirt"
+    ]
+  },
+  {
+    "slug": "dark-funeral",
+    "name": "Dark Funeral",
+    "genre": "Black Metal",
+    "subgenre": "Symphonic Black Metal",
+    "country": "Sweden",
+    "tourCities": [
+      "Stockholm",
+      "Helsinki",
+      "Hamburg",
+      "Paris",
+      "New York"
+    ],
+    "merchCategories": [
+      "Vinyl",
+      "T-Shirt",
+      "Hoodie",
+      "Patch"
+    ]
+  }
+]

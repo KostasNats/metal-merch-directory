@@ -43,9 +43,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Metal Vinyl & Merch
               </span>
             </Link>
-            <p className="hidden text-right text-[11px] uppercase tracking-[0.14em] text-zinc-500 sm:block">
-              Official stores only
-            </p>
+            <nav
+              aria-label="Primary"
+              className="flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-400"
+            >
+              <Link href="/" className="hover:text-zinc-100">
+                Directory
+              </Link>
+              <Link href="/merch" className="hover:text-zinc-100">
+                Merch
+              </Link>
+              <Link href="/tours" className="hover:text-zinc-100">
+                Tours
+              </Link>
+            </nav>
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>

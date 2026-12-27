@@ -1,0 +1,623 @@
+[
+  {
+    "slug": "kanonenfieber-berlin",
+    "artistSlug": "kanonenfieber",
+    "city": "Berlin",
+    "venue": "Huxleys Neue Welt",
+    "country": "Germany",
+    "dateRange": "2027-02-14",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "kanonenfieber-munich",
+    "artistSlug": "kanonenfieber",
+    "city": "Munich",
+    "venue": "Backstage Werk",
+    "country": "Germany",
+    "dateRange": "2027-02-16",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "kanonenfieber-vienna",
+    "artistSlug": "kanonenfieber",
+    "city": "Vienna",
+    "venue": "Arena Wien",
+    "country": "Austria",
+    "dateRange": "2027-02-19",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "kanonenfieber-warsaw",
+    "artistSlug": "kanonenfieber",
+    "city": "Warsaw",
+    "venue": "Progresja",
+    "country": "Poland",
+    "dateRange": "2027-02-22",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "azarath-warsaw",
+    "artistSlug": "azarath",
+    "city": "Warsaw",
+    "venue": "Proxima",
+    "country": "Poland",
+    "dateRange": "2027-03-05",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "azarath-krakow",
+    "artistSlug": "azarath",
+    "city": "Krakow",
+    "venue": "Hype Park",
+    "country": "Poland",
+    "dateRange": "2027-03-06",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "azarath-prague",
+    "artistSlug": "azarath",
+    "city": "Prague",
+    "venue": "Modra Vopice",
+    "country": "Czechia",
+    "dateRange": "2027-03-09",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "odraza-krakow",
+    "artistSlug": "odraza",
+    "city": "Krakow",
+    "venue": "Kwadrat",
+    "country": "Poland",
+    "dateRange": "2027-03-19",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "odraza-gdansk",
+    "artistSlug": "odraza",
+    "city": "Gdansk",
+    "venue": "B90",
+    "country": "Poland",
+    "dateRange": "2027-03-21",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "odraza-berlin",
+    "artistSlug": "odraza",
+    "city": "Berlin",
+    "venue": "Lido",
+    "country": "Germany",
+    "dateRange": "2027-03-25",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "non-est-deus-munich",
+    "artistSlug": "non-est-deus",
+    "city": "Munich",
+    "venue": "Backstage Halle",
+    "country": "Germany",
+    "dateRange": "2027-04-02",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "non-est-deus-leipzig",
+    "artistSlug": "non-est-deus",
+    "city": "Leipzig",
+    "venue": "Hellraiser",
+    "country": "Germany",
+    "dateRange": "2027-04-03",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "non-est-deus-zurich",
+    "artistSlug": "non-est-deus",
+    "city": "Zurich",
+    "venue": "Werk 21",
+    "country": "Switzerland",
+    "dateRange": "2027-04-06",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "mgla-krakow",
+    "artistSlug": "mgla",
+    "city": "Krakow",
+    "venue": "Studio Club",
+    "country": "Poland",
+    "dateRange": "2027-04-16",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "mgla-london",
+    "artistSlug": "mgla",
+    "city": "London",
+    "venue": "Electric Brixton",
+    "country": "United Kingdom",
+    "dateRange": "2027-04-20",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "mgla-paris",
+    "artistSlug": "mgla",
+    "city": "Paris",
+    "venue": "La Machine du Moulin Rouge",
+    "country": "France",
+    "dateRange": "2027-04-22",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "mgla-tilburg",
+    "artistSlug": "mgla",
+    "city": "Tilburg",
+    "venue": "013 Poppodium",
+    "country": "Netherlands",
+    "dateRange": "2027-04-24",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "behemoth-warsaw",
+    "artistSlug": "behemoth",
+    "city": "Warsaw",
+    "venue": "COS Torwar",
+    "country": "Poland",
+    "dateRange": "2027-05-02",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "behemoth-berlin",
+    "artistSlug": "behemoth",
+    "city": "Berlin",
+    "venue": "Columbiahalle",
+    "country": "Germany",
+    "dateRange": "2027-05-05",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "behemoth-london",
+    "artistSlug": "behemoth",
+    "city": "London",
+    "venue": "O2 Academy Brixton",
+    "country": "United Kingdom",
+    "dateRange": "2027-05-08",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "behemoth-paris",
+    "artistSlug": "behemoth",
+    "city": "Paris",
+    "venue": "Olympia",
+    "country": "France",
+    "dateRange": "2027-05-10",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "behemoth-new-york",
+    "artistSlug": "behemoth",
+    "city": "New York",
+    "venue": "Brooklyn Paramount",
+    "country": "United States",
+    "dateRange": "2027-06-12",
+    "merchAvailability": "Tour Exclusive Merch"
+  },
+  {
+    "slug": "decapitated-krakow",
+    "artistSlug": "decapitated",
+    "city": "Krakow",
+    "venue": "Kwadrat",
+    "country": "Poland",
+    "dateRange": "2027-05-15",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "decapitated-hamburg",
+    "artistSlug": "decapitated",
+    "city": "Hamburg",
+    "venue": "Grunspan",
+    "country": "Germany",
+    "dateRange": "2027-05-18",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "decapitated-london",
+    "artistSlug": "decapitated",
+    "city": "London",
+    "venue": "Underworld",
+    "country": "United Kingdom",
+    "dateRange": "2027-05-21",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "decapitated-chicago",
+    "artistSlug": "decapitated",
+    "city": "Chicago",
+    "venue": "Metro",
+    "country": "United States",
+    "dateRange": "2027-07-09",
+    "merchAvailability": "Tour Exclusive Merch"
+  },
+  {
+    "slug": "patriarkh-warsaw",
+    "artistSlug": "patriarkh",
+    "city": "Warsaw",
+    "venue": "Progresja",
+    "country": "Poland",
+    "dateRange": "2027-03-14",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "patriarkh-vienna",
+    "artistSlug": "patriarkh",
+    "city": "Vienna",
+    "venue": "Szene Wien",
+    "country": "Austria",
+    "dateRange": "2027-03-17",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "patriarkh-prague",
+    "artistSlug": "patriarkh",
+    "city": "Prague",
+    "venue": "Futurum",
+    "country": "Czechia",
+    "dateRange": "2027-03-18",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "batushka-gdansk",
+    "artistSlug": "batushka",
+    "city": "Gdansk",
+    "venue": "B90",
+    "country": "Poland",
+    "dateRange": "2027-04-09",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "batushka-helsinki",
+    "artistSlug": "batushka",
+    "city": "Helsinki",
+    "venue": "Tavastia",
+    "country": "Finland",
+    "dateRange": "2027-04-12",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "batushka-stockholm",
+    "artistSlug": "batushka",
+    "city": "Stockholm",
+    "venue": "Slaktkyrkan",
+    "country": "Sweden",
+    "dateRange": "2027-04-14",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "plaga-warsaw",
+    "artistSlug": "plaga",
+    "city": "Warsaw",
+    "venue": "Hydrozagadka",
+    "country": "Poland",
+    "dateRange": "2027-06-04",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "plaga-krakow",
+    "artistSlug": "plaga",
+    "city": "Krakow",
+    "venue": "Zaścianek",
+    "country": "Poland",
+    "dateRange": "2027-06-05",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "furia-krakow",
+    "artistSlug": "furia",
+    "city": "Krakow",
+    "venue": "Kwadrat",
+    "country": "Poland",
+    "dateRange": "2027-09-10",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "furia-berlin",
+    "artistSlug": "furia",
+    "city": "Berlin",
+    "venue": "Cassiopeia",
+    "country": "Germany",
+    "dateRange": "2027-09-14",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "furia-prague",
+    "artistSlug": "furia",
+    "city": "Prague",
+    "venue": "Underdogs",
+    "country": "Czechia",
+    "dateRange": "2027-09-16",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "gruzja-warsaw",
+    "artistSlug": "gruzja",
+    "city": "Warsaw",
+    "venue": "VooDoo Club",
+    "country": "Poland",
+    "dateRange": "2027-09-24",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "gruzja-gdansk",
+    "artistSlug": "gruzja",
+    "city": "Gdansk",
+    "venue": "Drizzly Grizzly",
+    "country": "Poland",
+    "dateRange": "2027-09-25",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "cultes-des-ghoules-krakow",
+    "artistSlug": "cultes-des-ghoules",
+    "city": "Krakow",
+    "venue": "Zaścianek",
+    "country": "Poland",
+    "dateRange": "2027-10-30",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "cultes-des-ghoules-tilburg",
+    "artistSlug": "cultes-des-ghoules",
+    "city": "Tilburg",
+    "venue": "Little Devil",
+    "country": "Netherlands",
+    "dateRange": "2027-11-04",
+    "merchAvailability": "Festival Booth"
+  },
+  {
+    "slug": "nargaroth-leipzig",
+    "artistSlug": "nargaroth",
+    "city": "Leipzig",
+    "venue": "Hellraiser",
+    "country": "Germany",
+    "dateRange": "2027-02-27",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "nargaroth-hamburg",
+    "artistSlug": "nargaroth",
+    "city": "Hamburg",
+    "venue": "Bambi Galore",
+    "country": "Germany",
+    "dateRange": "2027-03-01",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "nargaroth-zurich",
+    "artistSlug": "nargaroth",
+    "city": "Zurich",
+    "venue": "Dynamo",
+    "country": "Switzerland",
+    "dateRange": "2027-03-04",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "ruins-of-beverast-berlin",
+    "artistSlug": "ruins-of-beverast",
+    "city": "Berlin",
+    "venue": "Festsaal Kreuzberg",
+    "country": "Germany",
+    "dateRange": "2027-04-28",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "ruins-of-beverast-tilburg",
+    "artistSlug": "ruins-of-beverast",
+    "city": "Tilburg",
+    "venue": "013 Poppodium",
+    "country": "Netherlands",
+    "dateRange": "2027-05-01",
+    "merchAvailability": "Festival Booth"
+  },
+  {
+    "slug": "ruins-of-beverast-oslo",
+    "artistSlug": "ruins-of-beverast",
+    "city": "Oslo",
+    "venue": "Vulkan Arena",
+    "country": "Norway",
+    "dateRange": "2027-05-04",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "khthoniik-cerviiks-hamburg",
+    "artistSlug": "khthoniik-cerviiks",
+    "city": "Hamburg",
+    "venue": "Hafenklang",
+    "country": "Germany",
+    "dateRange": "2027-06-18",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "khthoniik-cerviiks-munich",
+    "artistSlug": "khthoniik-cerviiks",
+    "city": "Munich",
+    "venue": "Feierwerk",
+    "country": "Germany",
+    "dateRange": "2027-06-19",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "mare-oslo",
+    "artistSlug": "mare",
+    "city": "Oslo",
+    "venue": "Blå",
+    "country": "Norway",
+    "dateRange": "2027-08-20",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "mare-bergen",
+    "artistSlug": "mare",
+    "city": "Bergen",
+    "venue": "Hulen",
+    "country": "Norway",
+    "dateRange": "2027-08-21",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "mare-london",
+    "artistSlug": "mare",
+    "city": "London",
+    "venue": "Boston Music Room",
+    "country": "United Kingdom",
+    "dateRange": "2027-08-26",
+    "merchAvailability": "Festival Booth"
+  },
+  {
+    "slug": "whoredom-rife-oslo",
+    "artistSlug": "whoredom-rife",
+    "city": "Oslo",
+    "venue": "John Dee",
+    "country": "Norway",
+    "dateRange": "2027-09-02",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "whoredom-rife-stockholm",
+    "artistSlug": "whoredom-rife",
+    "city": "Stockholm",
+    "venue": "Hus 7",
+    "country": "Sweden",
+    "dateRange": "2027-09-04",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "whoredom-rife-reykjavik",
+    "artistSlug": "whoredom-rife",
+    "city": "Reykjavik",
+    "venue": "Gaukurinn",
+    "country": "Iceland",
+    "dateRange": "2027-09-09",
+    "merchAvailability": "Festival Booth"
+  },
+  {
+    "slug": "misthyrming-reykjavik",
+    "artistSlug": "misthyrming",
+    "city": "Reykjavik",
+    "venue": "Iðnó",
+    "country": "Iceland",
+    "dateRange": "2027-07-02",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "misthyrming-oslo",
+    "artistSlug": "misthyrming",
+    "city": "Oslo",
+    "venue": "Vulkan Arena",
+    "country": "Norway",
+    "dateRange": "2027-07-08",
+    "merchAvailability": "Festival Booth"
+  },
+  {
+    "slug": "misthyrming-paris",
+    "artistSlug": "misthyrming",
+    "city": "Paris",
+    "venue": "Petit Bain",
+    "country": "France",
+    "dateRange": "2027-07-12",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "misthyrming-london",
+    "artistSlug": "misthyrming",
+    "city": "London",
+    "venue": "The Dome",
+    "country": "United Kingdom",
+    "dateRange": "2027-07-14",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "sinmara-reykjavik",
+    "artistSlug": "sinmara",
+    "city": "Reykjavik",
+    "venue": "Gaukurinn",
+    "country": "Iceland",
+    "dateRange": "2027-07-03",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "sinmara-berlin",
+    "artistSlug": "sinmara",
+    "city": "Berlin",
+    "venue": "Urban Spree",
+    "country": "Germany",
+    "dateRange": "2027-07-17",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "sinmara-tilburg",
+    "artistSlug": "sinmara",
+    "city": "Tilburg",
+    "venue": "Hall of Fame",
+    "country": "Netherlands",
+    "dateRange": "2027-07-19",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "nadra-reykjavik",
+    "artistSlug": "nadra",
+    "city": "Reykjavik",
+    "venue": "Gaukurinn",
+    "country": "Iceland",
+    "dateRange": "2027-10-08",
+    "merchAvailability": "Limited Vinyl & Apparel"
+  },
+  {
+    "slug": "nadra-bergen",
+    "artistSlug": "nadra",
+    "city": "Bergen",
+    "venue": "Hulen",
+    "country": "Norway",
+    "dateRange": "2027-10-12",
+    "merchAvailability": "Apparel & CDs"
+  },
+  {
+    "slug": "dark-funeral-stockholm",
+    "artistSlug": "dark-funeral",
+    "city": "Stockholm",
+    "venue": "Fållan",
+    "country": "Sweden",
+    "dateRange": "2027-08-06",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "dark-funeral-helsinki",
+    "artistSlug": "dark-funeral",
+    "city": "Helsinki",
+    "venue": "Ääniwalli",
+    "country": "Finland",
+    "dateRange": "2027-08-08",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "dark-funeral-hamburg",
+    "artistSlug": "dark-funeral",
+    "city": "Hamburg",
+    "venue": "Markthalle",
+    "country": "Germany",
+    "dateRange": "2027-08-11",
+    "merchAvailability": "Full Merch Booth"
+  },
+  {
+    "slug": "dark-funeral-paris",
+    "artistSlug": "dark-funeral",
+    "city": "Paris",
+    "venue": "Trabendo",
+    "country": "France",
+    "dateRange": "2027-08-14",
+    "merchAvailability": "Tour Exclusive Merch"
+  },
+  {
+    "slug": "dark-funeral-new-york",
+    "artistSlug": "dark-funeral",
+    "city": "New York",
+    "venue": "Gramercy Theatre",
+    "country": "United States",
+    "dateRange": "2027-09-20",
+    "merchAvailability": "Tour Exclusive Merch"
+  }
+]
