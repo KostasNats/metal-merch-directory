@@ -19,6 +19,9 @@ import {
 
 export const revalidate = 86400;
 
+const MAX_TITLE_LENGTH = 55;
+const MAX_DESCRIPTION_LENGTH = 142;
+
 type TourStopPageProps = {
   params: Promise<{ artist: string; city: string }>;
 };
@@ -28,6 +31,36 @@ export function generateStaticParams() {
     artist: stop.artistSlug,
     city: getCitySlug(stop.city),
   }));
+}
+
+function buildTourTitle(artistName: string, city: string): string {
+  const candidates = [
+    `${artistName} in ${city} — Merch & Venue | Metal Merch Index`,
+    `${artistName} in ${city} — Merch | Metal Merch Index`,
+    `${artistName} in ${city} | Metal Merch Index`,
+    `${artistName} in ${city} — Merch & Venue`,
+    `${artistName} in ${city} | Metal Merch`,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= MAX_TITLE_LENGTH) return candidate;
+  }
+  return truncateText(candidates[candidates.length - 1], MAX_TITLE_LENGTH);
+}
+
+function buildTourDescription(
+  artistName: string,
+  stop: { venue: string; city: string; dateRange: string; merchAvailability: string },
+): string {
+  const formattedDate = formatDateRange(stop.dateRange);
+  const candidates = [
+    `${artistName} at ${stop.venue}, ${stop.city} (${formattedDate}). Merch booth: ${stop.merchAvailability}.`,
+    `${artistName} at ${stop.venue}, ${stop.city} (${formattedDate}). ${stop.merchAvailability}.`,
+    `${artistName} in ${stop.city} at ${stop.venue} (${formattedDate}).`,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= MAX_DESCRIPTION_LENGTH) return candidate;
+  }
+  return truncateText(candidates[candidates.length - 1], MAX_DESCRIPTION_LENGTH);
 }
 
 export async function generateMetadata({
@@ -41,18 +74,9 @@ export async function generateMetadata({
     return { title: "Tour stop not found" };
   }
 
-  const title = truncateText(
-    `${artist.name} in ${stop.city} — Merch & Venue`,
-    60,
-  );
-  const description = truncateText(
-    `${artist.name} at ${stop.venue} in ${stop.city}, ${stop.country} (${formatDateRange(stop.dateRange)}). Merch availability: ${stop.merchAvailability}.`,
-    155,
-  );
-
   return {
-    title,
-    description,
+    title: buildTourTitle(artist.name, stop.city),
+    description: buildTourDescription(artist.name, stop),
     alternates: {
       canonical: getTourStopPath(stop),
     },
@@ -74,6 +98,18 @@ export default async function TourStopPage({ params }: TourStopPageProps) {
   const sameCityStops = getTourStopsByCity(getCitySlug(stop.city), stop.slug);
   const artistMerch = getMerchByArtist(artist.slug);
   const formattedDate = formatDateRange(stop.dateRange);
+  const categoryList = artist.merchCategories.join(", ");
+  const otherCitiesClause =
+    otherCities.length > 0
+      ? ` Additional stops include ${otherCities
+          .slice(0, 3)
+          .map((entry) => entry.city)
+          .join(", ")}.`
+      : "";
+  const sameCityClause =
+    sameCityStops.length > 0
+      ? ` ${sameCityStops.length} other indexed show${sameCityStops.length === 1 ? " is" : "s are"} scheduled in ${stop.city}.`
+      : "";
 
   return (
     <article>
@@ -148,6 +184,15 @@ export default async function TourStopPage({ params }: TourStopPageProps) {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 border border-zinc-800/80 bg-[#111111] px-4 py-3 text-sm leading-relaxed text-zinc-300">
+          {artist.name} ({artist.country} {artist.subgenre.toLowerCase()}) plays{" "}
+          {stop.venue} in {stop.city}, {stop.country} on {formattedDate} with{" "}
+          {stop.merchAvailability.toLowerCase()} listed for this stop.
+          Online coverage includes {artistMerch.length} verified {artist.name}{" "}
+          listing{artistMerch.length === 1 ? "" : "s"} across {categoryList}.
+          {otherCitiesClause}
+          {sameCityClause}
+        </p>
       </section>
 
       {artistMerch.length > 0 && (

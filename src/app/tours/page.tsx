@@ -12,7 +12,7 @@ import {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Metal Tour Stops & Merch Booth Index | Metal Merch Index",
+  title: "Metal Tour Stops & Merch Booths | Metal Merch Index",
   description:
     "City and venue guide for underground metal tours with official merch booth availability and links to verified band merch.",
   alternates: {

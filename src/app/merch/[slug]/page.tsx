@@ -10,11 +10,15 @@ import {
   getMerchItemBySlug,
   getMerchItems,
   getRelatedMerch,
+  getStoreDomain,
   getTourStopsByArtist,
   truncateText,
 } from "@/lib/pseo";
 
 export const revalidate = 86400;
+
+const MAX_TITLE_LENGTH = 55;
+const MAX_DESCRIPTION_LENGTH = 142;
 
 type MerchPageProps = {
   params: Promise<{ slug: string }>;
@@ -22,6 +26,37 @@ type MerchPageProps = {
 
 export function generateStaticParams() {
   return getMerchItems().map((item) => ({ slug: item.slug }));
+}
+
+function buildMerchTitle(title: string): string {
+  const fullBrand = `${title} | Metal Merch Index`;
+  if (fullBrand.length <= MAX_TITLE_LENGTH) return fullBrand;
+
+  const shortBrand = `${title} | Metal Merch`;
+  if (shortBrand.length <= MAX_TITLE_LENGTH) return shortBrand;
+
+  const indexSuffix = `${title} | Index`;
+  if (indexSuffix.length <= MAX_TITLE_LENGTH) return indexSuffix;
+
+  return `${truncateText(title, MAX_TITLE_LENGTH - 8)} | Index`;
+}
+
+function buildMerchDescription(item: {
+  title: string;
+  variant: string;
+  category: string;
+  lastVerified: string;
+}, price: string): string {
+  const candidates = [
+    `Official ${item.title} (${item.variant}). ${item.category} range: ${price}, verified ${item.lastVerified}.`,
+    `Official ${item.title} (${item.variant}). ${item.category} range: ${price}.`,
+    `Official ${item.title}. ${item.category} range: ${price}, verified ${item.lastVerified}.`,
+    `Official ${item.title}. Range: ${price}.`,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= MAX_DESCRIPTION_LENGTH) return candidate;
+  }
+  return truncateText(candidates[candidates.length - 1], MAX_DESCRIPTION_LENGTH);
 }
 
 export async function generateMetadata({
@@ -36,15 +71,10 @@ export async function generateMetadata({
   }
 
   const price = formatPriceRange(item.priceRange, item.currency);
-  const title = truncateText(`${item.title} | Metal Merch Index`, 60);
-  const description = truncateText(
-    `Buy official ${item.title} (${item.variant}) from ${artist.name}. ${item.category} price range: ${price}. Last verified ${item.lastVerified}.`,
-    155,
-  );
 
   return {
-    title,
-    description,
+    title: buildMerchTitle(item.title),
+    description: buildMerchDescription(item, price),
     alternates: {
       canonical: `/merch/${item.slug}`,
     },
@@ -63,6 +93,14 @@ export default async function MerchDetailPage({ params }: MerchPageProps) {
   const { sameArtist, similar } = getRelatedMerch(item, 6);
   const artistTours = getTourStopsByArtist(artist.slug);
   const formattedPrice = formatPriceRange(item.priceRange, item.currency);
+  const storeDomain = getStoreDomain(item.affiliateUrl);
+  const tourClause =
+    artistTours.length > 0
+      ? `, with ${artistTours.length} scheduled tour booth stop${artistTours.length === 1 ? "" : "s"} in ${artistTours
+          .slice(0, 3)
+          .map((stop) => stop.city)
+          .join(", ")}`
+      : ", currently tracked as an online-only catalog listing with no active tour stops";
 
   return (
     <article>
@@ -137,6 +175,15 @@ export default async function MerchDetailPage({ params }: MerchPageProps) {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 border border-zinc-800/80 bg-[#111111] px-4 py-3 text-sm leading-relaxed text-zinc-300">
+          {item.title} is an official {item.category.toLowerCase()} ({item.variant})
+          from {artist.country} {artist.subgenre.toLowerCase()} band {artist.name},
+          priced around {formattedPrice} ({item.currency}) and last verified on{" "}
+          {item.lastVerified}. Direct ordering routes to {storeDomain} alongside{" "}
+          {sameArtist.length} other {artist.name} variant
+          {sameArtist.length === 1 ? "" : "s"}
+          {tourClause}.
+        </p>
       </section>
 
       {sameArtist.length > 0 && (

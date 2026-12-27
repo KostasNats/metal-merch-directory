@@ -16,8 +16,8 @@ export function generateStaticParams() {
 }
 
 const TITLE_SUFFIX = " | Official Merch";
-const MAX_TITLE_LENGTH = 60;
-const MAX_DESCRIPTION_LENGTH = 155;
+const MAX_TITLE_LENGTH = 55;
+const MAX_DESCRIPTION_LENGTH = 142;
 
 function truncateAtWord(text: string, maxLength: number): string {
   if (text.length <= maxLength) {
@@ -54,18 +54,23 @@ function buildItemDescription(item: {
   label_or_store: string;
   status: string;
 }): string {
-  const baseDescription = `Where to buy ${item.band} - ${item.item_title} (${item.category}) directly from official label ${item.label_or_store}.`;
-  const withStatus = `${baseDescription} Status: ${item.status}.`;
+  const compactBase = `Buy ${item.band} - ${item.item_title} direct from ${item.label_or_store}.`;
+  const withStatus = `${compactBase} Status: ${item.status}.`;
+  const fullBase = `Where to buy ${item.band} - ${item.item_title} (${item.category}) from ${item.label_or_store}.`;
+
+  if (fullBase.length <= MAX_DESCRIPTION_LENGTH) {
+    return fullBase;
+  }
 
   if (withStatus.length <= MAX_DESCRIPTION_LENGTH) {
     return withStatus;
   }
 
-  if (baseDescription.length <= MAX_DESCRIPTION_LENGTH) {
-    return baseDescription;
+  if (compactBase.length <= MAX_DESCRIPTION_LENGTH) {
+    return compactBase;
   }
 
-  return truncateAtWord(baseDescription, MAX_DESCRIPTION_LENGTH);
+  return truncateAtWord(compactBase, MAX_DESCRIPTION_LENGTH);
 }
 
 export async function generateMetadata({

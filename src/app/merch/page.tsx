@@ -7,7 +7,7 @@ import { getArtists, getMerchByArtist, getMerchItems } from "@/lib/pseo";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Official Metal Merch & Vinyl Variants | Metal Merch Index",
+  title: "Metal Merch & Vinyl Variants | Metal Merch Index",
   description:
     "Browse verified vinyl pressings, hoodies, t-shirts, longsleeves, CDs, and patches from underground metal bands, grouped by artist.",
   alternates: {

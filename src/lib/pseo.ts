@@ -211,6 +211,14 @@ export function formatDateRange(dateRange: string): string {
   return `${start} – ${end}`;
 }
 
+export function getStoreDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 export function truncateText(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;
   const slice = text.slice(0, maxLength - 3);
