@@ -4,6 +4,17 @@ import path from "path";
 const dataDir = path.join(process.cwd(), "data");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+const isoDateTimePattern = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
+const currencyPattern = /^[A-Z]{3}$/i;
+const offerPricePattern = /^\d+(?:\.\d+)?$/;
+const allowedAvailability = new Set([
+  "InStock",
+  "SoldOut",
+  "PreOrder",
+  "LimitedAvailability",
+  "OnlineOnly",
+  "Discontinued",
+]);
 const pricePattern = /^\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?$/;
 
 function readJson(filename) {
@@ -174,6 +185,77 @@ for (const [index, stop] of tourStops.entries()) {
   for (const field of ["city", "venue", "country", "dateRange", "merchAvailability"]) {
     if (!stop[field] || typeof stop[field] !== "string" || !stop[field].trim()) {
       errors.push(`${ctx}: missing ${field}`);
+    }
+  }
+
+  if (stop.endDate !== undefined) {
+    if (typeof stop.endDate !== "string" || !datePattern.test(stop.endDate)) {
+      errors.push(`${ctx}: invalid endDate "${stop.endDate}" (expected YYYY-MM-DD)`);
+    } else if (typeof stop.dateRange === "string") {
+      const startMatch = stop.dateRange.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (startMatch && stop.endDate < startMatch[1]) {
+        errors.push(`${ctx}: endDate "${stop.endDate}" cannot be before start date "${startMatch[1]}"`);
+      }
+    }
+  }
+
+  if (stop.image !== undefined) {
+    if (
+      typeof stop.image !== "string" ||
+      !stop.image.trim() ||
+      (!stop.image.startsWith("/") && !isValidHttpUrl(stop.image))
+    ) {
+      errors.push(`${ctx}: invalid image "${stop.image}" (expected http(s) URL or root-relative path)`);
+    }
+  }
+
+  if (stop.organizer !== undefined) {
+    if (!stop.organizer || typeof stop.organizer !== "object" || Array.isArray(stop.organizer)) {
+      errors.push(`${ctx}: organizer must be an object`);
+    } else {
+      if (!stop.organizer.name || typeof stop.organizer.name !== "string" || !stop.organizer.name.trim()) {
+        errors.push(`${ctx}: organizer.name must be a non-empty string`);
+      }
+      if (stop.organizer.url !== undefined && (typeof stop.organizer.url !== "string" || !isValidHttpUrl(stop.organizer.url))) {
+        errors.push(`${ctx}: invalid organizer.url "${stop.organizer.url}"`);
+      }
+    }
+  }
+
+  if (stop.offers !== undefined) {
+    if (!stop.offers || typeof stop.offers !== "object" || Array.isArray(stop.offers)) {
+      errors.push(`${ctx}: offers must be an object`);
+    } else {
+      if (!stop.offers.url || typeof stop.offers.url !== "string" || !isValidHttpUrl(stop.offers.url)) {
+        errors.push(`${ctx}: invalid offers.url "${stop.offers.url}"`);
+      }
+      if (stop.offers.price !== undefined) {
+        const priceValid =
+          (typeof stop.offers.price === "number" && Number.isFinite(stop.offers.price) && stop.offers.price >= 0) ||
+          (typeof stop.offers.price === "string" && offerPricePattern.test(stop.offers.price.trim()));
+        if (!priceValid) {
+          errors.push(`${ctx}: invalid offers.price "${stop.offers.price}"`);
+        }
+      }
+      if (
+        stop.offers.priceCurrency !== undefined &&
+        (typeof stop.offers.priceCurrency !== "string" || !currencyPattern.test(stop.offers.priceCurrency.trim()))
+      ) {
+        errors.push(`${ctx}: invalid offers.priceCurrency "${stop.offers.priceCurrency}" (expected 3-letter ISO code)`);
+      }
+      if (stop.offers.availability !== undefined) {
+        const rawAvail = typeof stop.offers.availability === "string" ? stop.offers.availability.trim() : "";
+        const normalizedAvail = rawAvail.replace(/^https:\/\/schema\.org\//, "");
+        if (!allowedAvailability.has(normalizedAvail)) {
+          errors.push(`${ctx}: invalid offers.availability "${stop.offers.availability}"`);
+        }
+      }
+      if (
+        stop.offers.validFrom !== undefined &&
+        (typeof stop.offers.validFrom !== "string" || !isoDateTimePattern.test(stop.offers.validFrom.trim()))
+      ) {
+        errors.push(`${ctx}: invalid offers.validFrom "${stop.offers.validFrom}" (expected YYYY-MM-DD or ISO datetime)`);
+      }
     }
   }
 }

@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { getSiteUrl } from "@/lib/catalog";
 import {
   getTourStopPath,
@@ -7,6 +9,30 @@ import {
   type MerchItem,
   type TourStop,
 } from "@/lib/pseo";
+
+const DEFAULT_EVENT_IMAGES = [
+  "og-image.png",
+  "og-image.jpg",
+  "og-image.webp",
+  "event-banner.png",
+  "event-banner.jpg",
+  "event-banner.webp",
+];
+
+function resolveAbsoluteUrl(value: string, siteUrl: string): string {
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+function getDefaultEventImageUrl(siteUrl: string): string | null {
+  const publicDir = path.join(process.cwd(), "public");
+  for (const filename of DEFAULT_EVENT_IMAGES) {
+    if (fs.existsSync(path.join(publicDir, filename))) {
+      return `${siteUrl}/${filename}`;
+    }
+  }
+  return null;
+}
 
 function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
@@ -101,13 +127,59 @@ export function TourEventJsonLd({
       name: artist.name,
       genre: artist.subgenre,
     },
+    organizer: stop.organizer
+      ? {
+          "@type": "Organization",
+          name: stop.organizer.name.trim(),
+          ...(stop.organizer.url?.trim()
+            ? { url: resolveAbsoluteUrl(stop.organizer.url.trim(), siteUrl) }
+            : {}),
+        }
+      : {
+          "@type": "Organization",
+          name: stop.venue,
+        },
   };
 
   if (dates) {
     payload.startDate = dates.startDate;
-    if (dates.endDate) {
-      payload.endDate = dates.endDate;
+    payload.endDate = stop.endDate?.trim() || dates.endDate || dates.startDate;
+  } else if (stop.endDate?.trim()) {
+    payload.endDate = stop.endDate.trim();
+  }
+
+  const rawImage = stop.image?.trim();
+  const imageUrl = rawImage
+    ? resolveAbsoluteUrl(rawImage, siteUrl)
+    : getDefaultEventImageUrl(siteUrl);
+  if (imageUrl) {
+    payload.image = imageUrl;
+  }
+
+  if (stop.offers?.url?.trim()) {
+    const offer: Record<string, string | number> = {
+      "@type": "Offer",
+      url: stop.offers.url.trim(),
+    };
+    if (
+      stop.offers.price !== undefined &&
+      String(stop.offers.price).trim() !== ""
+    ) {
+      offer.price = stop.offers.price;
     }
+    if (stop.offers.priceCurrency?.trim()) {
+      offer.priceCurrency = stop.offers.priceCurrency.trim().toUpperCase();
+    }
+    if (stop.offers.availability?.trim()) {
+      const avail = stop.offers.availability.trim();
+      offer.availability = avail.startsWith("https://schema.org/")
+        ? avail
+        : `https://schema.org/${avail}`;
+    }
+    if (stop.offers.validFrom?.trim()) {
+      offer.validFrom = stop.offers.validFrom.trim();
+    }
+    payload.offers = offer;
   }
 
   return <JsonLdScript data={payload} />;

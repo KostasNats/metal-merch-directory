@@ -24,6 +24,19 @@ export type MerchItem = {
   lastVerified: string;
 };
 
+export type TourOffer = {
+  url: string;
+  price?: string | number;
+  priceCurrency?: string;
+  availability?: string;
+  validFrom?: string;
+};
+
+export type TourOrganizer = {
+  name: string;
+  url?: string;
+};
+
 export type TourStop = {
   slug: string;
   artistSlug: string;
@@ -32,6 +45,10 @@ export type TourStop = {
   country: string;
   dateRange: string;
   merchAvailability: string;
+  endDate?: string;
+  image?: string;
+  organizer?: TourOrganizer;
+  offers?: TourOffer;
 };
 
 export const artists: Artist[] = artistsJson;
