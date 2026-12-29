@@ -19,19 +19,39 @@ const DEFAULT_EVENT_IMAGES = [
   "event-banner.webp",
 ];
 
+const COUNTRY_CURRENCIES: Record<string, string> = {
+  Austria: "EUR",
+  Czechia: "CZK",
+  Finland: "EUR",
+  France: "EUR",
+  Germany: "EUR",
+  Iceland: "ISK",
+  Netherlands: "EUR",
+  Norway: "NOK",
+  Poland: "PLN",
+  Sweden: "SEK",
+  Switzerland: "CHF",
+  "United Kingdom": "GBP",
+  "United States": "USD",
+};
+
+function getCurrencyForCountry(country: string): string {
+  return COUNTRY_CURRENCIES[country.trim()] ?? "EUR";
+}
+
 function resolveAbsoluteUrl(value: string, siteUrl: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return `${siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
-function getDefaultEventImageUrl(siteUrl: string): string | null {
+function getDefaultEventImageUrl(siteUrl: string): string {
   const publicDir = path.join(process.cwd(), "public");
   for (const filename of DEFAULT_EVENT_IMAGES) {
     if (fs.existsSync(path.join(publicDir, filename))) {
       return `${siteUrl}/${filename}`;
     }
   }
-  return null;
+  return `${siteUrl}/og-image.jpg`;
 }
 
 function JsonLdScript({ data }: { data: Record<string, unknown> }) {
@@ -150,38 +170,34 @@ export function TourEventJsonLd({
   }
 
   const rawImage = stop.image?.trim();
-  const imageUrl = rawImage
+  payload.image = rawImage
     ? resolveAbsoluteUrl(rawImage, siteUrl)
     : getDefaultEventImageUrl(siteUrl);
-  if (imageUrl) {
-    payload.image = imageUrl;
-  }
 
-  if (stop.offers?.url?.trim()) {
-    const offer: Record<string, string | number> = {
-      "@type": "Offer",
-      url: stop.offers.url.trim(),
-    };
-    if (
-      stop.offers.price !== undefined &&
-      String(stop.offers.price).trim() !== ""
-    ) {
-      offer.price = stop.offers.price;
-    }
-    if (stop.offers.priceCurrency?.trim()) {
-      offer.priceCurrency = stop.offers.priceCurrency.trim().toUpperCase();
-    }
-    if (stop.offers.availability?.trim()) {
-      const avail = stop.offers.availability.trim();
-      offer.availability = avail.startsWith("https://schema.org/")
-        ? avail
-        : `https://schema.org/${avail}`;
-    }
-    if (stop.offers.validFrom?.trim()) {
-      offer.validFrom = stop.offers.validFrom.trim();
-    }
-    payload.offers = offer;
+  const rawOfferUrl = stop.offers?.url?.trim();
+  const rawAvailability = stop.offers?.availability?.trim();
+  const offer: Record<string, string | number> = {
+    "@type": "Offer",
+    url: rawOfferUrl ? resolveAbsoluteUrl(rawOfferUrl, siteUrl) : pageUrl,
+    priceCurrency: stop.offers?.priceCurrency?.trim()
+      ? stop.offers.priceCurrency.trim().toUpperCase()
+      : getCurrencyForCountry(stop.country),
+    availability: rawAvailability
+      ? rawAvailability.startsWith("https://schema.org/")
+        ? rawAvailability
+        : `https://schema.org/${rawAvailability}`
+      : "https://schema.org/InStock",
+  };
+  if (
+    stop.offers?.price !== undefined &&
+    String(stop.offers.price).trim() !== ""
+  ) {
+    offer.price = stop.offers.price;
   }
+  if (stop.offers?.validFrom?.trim()) {
+    offer.validFrom = stop.offers.validFrom.trim();
+  }
+  payload.offers = offer;
 
   return <JsonLdScript data={payload} />;
 }
