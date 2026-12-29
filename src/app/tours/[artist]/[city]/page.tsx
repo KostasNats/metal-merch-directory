@@ -20,7 +20,7 @@ import {
 export const revalidate = 86400;
 
 const MAX_TITLE_LENGTH = 55;
-const MAX_DESCRIPTION_LENGTH = 142;
+const MAX_DESCRIPTION_LENGTH = 155;
 
 type TourStopPageProps = {
   params: Promise<{ artist: string; city: string }>;
@@ -49,13 +49,12 @@ function buildTourTitle(artistName: string, city: string): string {
 
 function buildTourDescription(
   artistName: string,
-  stop: { venue: string; city: string; dateRange: string; merchAvailability: string },
+  stop: { city: string },
 ): string {
-  const formattedDate = formatDateRange(stop.dateRange);
   const candidates = [
-    `${artistName} at ${stop.venue}, ${stop.city} (${formattedDate}). Merch booth: ${stop.merchAvailability}.`,
-    `${artistName} at ${stop.venue}, ${stop.city} (${formattedDate}). ${stop.merchAvailability}.`,
-    `${artistName} in ${stop.city} at ${stop.venue} (${formattedDate}).`,
+    `See ${artistName} live in ${stop.city}. Find upcoming tour dates, venue details, ticket info, and verified official merch links on Metal Merch Index.`,
+    `See ${artistName} live in ${stop.city}. Find tour dates, venue details, ticket info, and official merch links on Metal Merch Index.`,
+    `See ${artistName} live in ${stop.city}. Find tour dates, venue details, and official merch links on Metal Merch Index.`,
   ];
   for (const candidate of candidates) {
     if (candidate.length <= MAX_DESCRIPTION_LENGTH) return candidate;
