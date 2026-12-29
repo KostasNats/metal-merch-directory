@@ -131,13 +131,14 @@ export function TourEventJsonLd({
       ? {
           "@type": "Organization",
           name: stop.organizer.name.trim(),
-          ...(stop.organizer.url?.trim()
-            ? { url: resolveAbsoluteUrl(stop.organizer.url.trim(), siteUrl) }
-            : {}),
+          url: stop.organizer.url?.trim()
+            ? resolveAbsoluteUrl(stop.organizer.url.trim(), siteUrl)
+            : pageUrl,
         }
       : {
           "@type": "Organization",
           name: stop.venue,
+          url: pageUrl,
         },
   };
 
