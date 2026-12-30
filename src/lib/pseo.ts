@@ -48,7 +48,7 @@ export type TourStop = {
   endDate?: string;
   image?: string;
   organizer?: TourOrganizer;
-  offers?: TourOffer;
+  offers?: TourOffer | TourOffer[];
 };
 
 export const artists: Artist[] = artistsJson;

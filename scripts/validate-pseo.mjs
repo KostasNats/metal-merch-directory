@@ -49,6 +49,43 @@ function isValidHttpUrl(value) {
   }
 }
 
+function validateOffer(offer, offerCtx) {
+  if (!offer || typeof offer !== "object" || Array.isArray(offer)) {
+    errors.push(`${offerCtx}: must be an object`);
+    return;
+  }
+  if (!offer.url || typeof offer.url !== "string" || !isValidHttpUrl(offer.url)) {
+    errors.push(`${offerCtx}: invalid url "${offer.url}"`);
+  }
+  if (offer.price !== undefined) {
+    const priceValid =
+      (typeof offer.price === "number" && Number.isFinite(offer.price) && offer.price >= 0) ||
+      (typeof offer.price === "string" && offerPricePattern.test(offer.price.trim()));
+    if (!priceValid) {
+      errors.push(`${offerCtx}: invalid price "${offer.price}"`);
+    }
+  }
+  if (
+    offer.priceCurrency !== undefined &&
+    (typeof offer.priceCurrency !== "string" || !currencyPattern.test(offer.priceCurrency.trim()))
+  ) {
+    errors.push(`${offerCtx}: invalid priceCurrency "${offer.priceCurrency}" (expected 3-letter ISO code)`);
+  }
+  if (offer.availability !== undefined) {
+    const rawAvail = typeof offer.availability === "string" ? offer.availability.trim() : "";
+    const normalizedAvail = rawAvail.replace(/^https:\/\/schema\.org\//, "");
+    if (!allowedAvailability.has(normalizedAvail)) {
+      errors.push(`${offerCtx}: invalid availability "${offer.availability}"`);
+    }
+  }
+  if (
+    offer.validFrom !== undefined &&
+    (typeof offer.validFrom !== "string" || !isoDateTimePattern.test(offer.validFrom.trim()))
+  ) {
+    errors.push(`${offerCtx}: invalid validFrom "${offer.validFrom}" (expected YYYY-MM-DD or ISO datetime)`);
+  }
+}
+
 const errors = [];
 
 const artists = readJson("artists.json");
@@ -223,39 +260,16 @@ for (const [index, stop] of tourStops.entries()) {
   }
 
   if (stop.offers !== undefined) {
-    if (!stop.offers || typeof stop.offers !== "object" || Array.isArray(stop.offers)) {
-      errors.push(`${ctx}: offers must be an object`);
+    if (Array.isArray(stop.offers)) {
+      if (stop.offers.length === 0) {
+        errors.push(`${ctx}: offers array must not be empty`);
+      } else {
+        for (const [offerIndex, offer] of stop.offers.entries()) {
+          validateOffer(offer, `${ctx}: offers[${offerIndex}]`);
+        }
+      }
     } else {
-      if (!stop.offers.url || typeof stop.offers.url !== "string" || !isValidHttpUrl(stop.offers.url)) {
-        errors.push(`${ctx}: invalid offers.url "${stop.offers.url}"`);
-      }
-      if (stop.offers.price !== undefined) {
-        const priceValid =
-          (typeof stop.offers.price === "number" && Number.isFinite(stop.offers.price) && stop.offers.price >= 0) ||
-          (typeof stop.offers.price === "string" && offerPricePattern.test(stop.offers.price.trim()));
-        if (!priceValid) {
-          errors.push(`${ctx}: invalid offers.price "${stop.offers.price}"`);
-        }
-      }
-      if (
-        stop.offers.priceCurrency !== undefined &&
-        (typeof stop.offers.priceCurrency !== "string" || !currencyPattern.test(stop.offers.priceCurrency.trim()))
-      ) {
-        errors.push(`${ctx}: invalid offers.priceCurrency "${stop.offers.priceCurrency}" (expected 3-letter ISO code)`);
-      }
-      if (stop.offers.availability !== undefined) {
-        const rawAvail = typeof stop.offers.availability === "string" ? stop.offers.availability.trim() : "";
-        const normalizedAvail = rawAvail.replace(/^https:\/\/schema\.org\//, "");
-        if (!allowedAvailability.has(normalizedAvail)) {
-          errors.push(`${ctx}: invalid offers.availability "${stop.offers.availability}"`);
-        }
-      }
-      if (
-        stop.offers.validFrom !== undefined &&
-        (typeof stop.offers.validFrom !== "string" || !isoDateTimePattern.test(stop.offers.validFrom.trim()))
-      ) {
-        errors.push(`${ctx}: invalid offers.validFrom "${stop.offers.validFrom}" (expected YYYY-MM-DD or ISO datetime)`);
-      }
+      validateOffer(stop.offers, `${ctx}: offers`);
     }
   }
 }

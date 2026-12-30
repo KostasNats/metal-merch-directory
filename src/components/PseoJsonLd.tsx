@@ -7,6 +7,7 @@ import {
   parsePriceRange,
   type Artist,
   type MerchItem,
+  type TourOffer,
   type TourStop,
 } from "@/lib/pseo";
 
@@ -42,6 +43,44 @@ function getCurrencyForCountry(country: string): string {
 function resolveAbsoluteUrl(value: string, siteUrl: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return `${siteUrl}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+function buildTourOffer(
+  rawOffer: TourOffer | undefined,
+  {
+    siteUrl,
+    pageUrl,
+    country,
+    fallbackValidFrom,
+  }: {
+    siteUrl: string;
+    pageUrl: string;
+    country: string;
+    fallbackValidFrom?: string;
+  },
+): Record<string, string | number> {
+  const rawOfferUrl = rawOffer?.url?.trim();
+  const rawAvailability = rawOffer?.availability?.trim();
+  const offer: Record<string, string | number> = {
+    "@type": "Offer",
+    url: rawOfferUrl ? resolveAbsoluteUrl(rawOfferUrl, siteUrl) : pageUrl,
+    priceCurrency: rawOffer?.priceCurrency?.trim()
+      ? rawOffer.priceCurrency.trim().toUpperCase()
+      : getCurrencyForCountry(country),
+    availability: rawAvailability
+      ? rawAvailability.startsWith("https://schema.org/")
+        ? rawAvailability
+        : `https://schema.org/${rawAvailability}`
+      : "https://schema.org/InStock",
+  };
+  if (rawOffer?.price !== undefined && String(rawOffer.price).trim() !== "") {
+    offer.price = rawOffer.price;
+  }
+  const validFrom = rawOffer?.validFrom?.trim() || fallbackValidFrom;
+  if (validFrom) {
+    offer.validFrom = validFrom;
+  }
+  return offer;
 }
 
 function getDefaultEventImageUrl(siteUrl: string): string {
@@ -174,30 +213,20 @@ export function TourEventJsonLd({
     ? resolveAbsoluteUrl(rawImage, siteUrl)
     : getDefaultEventImageUrl(siteUrl);
 
-  const rawOfferUrl = stop.offers?.url?.trim();
-  const rawAvailability = stop.offers?.availability?.trim();
-  const offer: Record<string, string | number> = {
-    "@type": "Offer",
-    url: rawOfferUrl ? resolveAbsoluteUrl(rawOfferUrl, siteUrl) : pageUrl,
-    priceCurrency: stop.offers?.priceCurrency?.trim()
-      ? stop.offers.priceCurrency.trim().toUpperCase()
-      : getCurrencyForCountry(stop.country),
-    availability: rawAvailability
-      ? rawAvailability.startsWith("https://schema.org/")
-        ? rawAvailability
-        : `https://schema.org/${rawAvailability}`
-      : "https://schema.org/InStock",
+  const offerOptions = {
+    siteUrl,
+    pageUrl,
+    country: stop.country,
+    fallbackValidFrom: dates?.startDate,
   };
-  if (
-    stop.offers?.price !== undefined &&
-    String(stop.offers.price).trim() !== ""
-  ) {
-    offer.price = stop.offers.price;
+  if (Array.isArray(stop.offers)) {
+    payload.offers =
+      stop.offers.length > 0
+        ? stop.offers.map((entry) => buildTourOffer(entry, offerOptions))
+        : buildTourOffer(undefined, offerOptions);
+  } else {
+    payload.offers = buildTourOffer(stop.offers, offerOptions);
   }
-  if (stop.offers?.validFrom?.trim()) {
-    offer.validFrom = stop.offers.validFrom.trim();
-  }
-  payload.offers = offer;
 
   return <JsonLdScript data={payload} />;
 }
